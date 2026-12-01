@@ -25,6 +25,7 @@ Everything noted and not being done: read when the next work is chosen, not at e
 
 - **The price** (trial, monthly or one-off payment): to validate with craftsmen, the first tester first. Noted 2026-11-22.
 - **The domain** (agni.pro, agni.company or agni.business on Cloudflare Registrar): to reserve before step 13. Noted 2026-11-22.
+- **TypeScript 7**: its major update is ignored in Dependabot (`@dependabot ignore typescript major version` on #2, 2026-12-01), since `svelte-check` 4.7.9 accepts only TypeScript 5 or 6 and `typescript-eslint` 8.74.0 only `<6.1.0`. To take once both accept it: undo the ignore with `@dependabot unignore typescript`. Noted 2026-12-01.
 - **The « Specs Reviewer » skill of a friend of the owner**: its generic rules were taken into `CLAUDE.md` (Recording the owner's decisions in the specifications) on 2026-11-22; a real review of the specifications (gaps and contradictions), as an agent, stays an idea to look at later. Noted 2026-11-22.
 
 ## Explorations kept
