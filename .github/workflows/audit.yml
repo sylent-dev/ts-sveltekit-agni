@@ -1,0 +1,31 @@
+# The advisories published since the last push: an advisory makes a lock file that hasn't moved
+# vulnerable, and the CI (ci.yml) only audits it on a pull request or a push. This workflow audits
+# the lock file of `main` every morning, so that a new high or critical advisory shows up as a
+# failed run (GitHub emails it) before a pull request runs into it (cross-spawn, 2026-12-01).
+# GitHub turns a scheduled workflow off after 60 days without activity in a public repository.
+name: Audit
+
+on:
+  schedule:
+    - cron: '17 5 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    name: Audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # The token of the job stays out of .git/config.
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+      # The lock file is enough: npm audit needs no install. The moderate advisories accepted are
+      # written in docs/technical-choices.md (Dependencies).
+      - run: npm audit --audit-level=high

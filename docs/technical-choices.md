@@ -51,7 +51,7 @@ An expected failure is a `Result` (`src/lib/result.ts`): `{ ok: true, value }` o
 - Node.js 24 (`.nvmrc`, `engines`, `engine-strict=true` in `.npmrc`).
 - npm 11 refuses the install scripts of the packages unless `allowScripts` in `package.json` allows them: `esbuild` is denied (its script only checks the binary that its optional package already brings).
 - `npm audit --audit-level=high` runs in the CI, on every package: with `adapter-node`, the `devDependencies` (Svelte, SvelteKit, Drizzle) are bundled and run in production too, so `--omit=dev` would leave them out. On 2026-11-22, four moderate advisories concern `esbuild` through `drizzle-kit`, a tool of development only, which never runs in the application: accepted until drizzle-kit moves.
-- Dependabot opens one pull request a month per ecosystem (npm, GitHub Actions); its security updates come apart, as soon as an advisory is published. The actions are pinned to a commit, their version in a comment (`.github/scripts/pinned-actions.sh`).
+- Dependabot opens one pull request a month per ecosystem (npm, GitHub Actions); its security updates come apart, but not always at once: on 2026-12-01 a critical advisory of `cross-spawn` stayed most of a day without an alert nor a pull request, and only a failed pull request showed it. So the `Audit` workflow (`.github/workflows/audit.yml`) runs `npm audit --audit-level=high` on `main` every morning, and GitHub emails its failure. The actions are pinned to a commit, their version in a comment (`.github/scripts/pinned-actions.sh`).
 
 ## Commands
 
